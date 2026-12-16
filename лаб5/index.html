@@ -1,0 +1,127 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>АИС «Билетный киоск»</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <input type="radio" name="scr" id="s-home" checked hidden>
+    <input type="radio" name="scr" id="s-auth" hidden>
+    <input type="radio" name="scr" id="s-add" hidden>
+    <input type="radio" name="scr" id="s-edit" hidden>
+    <input type="radio" name="scr" id="s-search" hidden>
+    <input type="radio" name="scr" id="s-err" hidden>
+    <input type="radio" name="scr" id="s-admin" hidden>
+
+    <header>
+        <h1>АИС «Билетный киоск»</h1>
+        <nav>
+            <label for="s-home">Главная</label> |
+            <label for="s-auth">→ Авторизация</label> |
+            <label for="s-search">→ Проданные карты</label> |
+            <label for="s-admin">→ Админ</label>
+        </nav>
+    </header>
+
+    <main>
+        <section class="scr-home">
+            <h2>Покупка карты</h2>
+            <p><strong>Табло:</strong> Принято: 0 ₽ · Сообщение: «Введите деньги»</p>
+            <fieldset>
+                <legend>Ввод денег</legend>
+                <button type="button">+5 ₽</button>
+                <button type="button">+10 ₽</button>
+                <button type="button">+20 ₽</button>
+                <button type="button">Возврат</button>
+                <p><small>Кнопки добавляют номинал к сумме оплаты.</small></p>
+            </fieldset>
+            <fieldset>
+                <legend>Вид транспорта</legend>
+                <label><input type="radio" name="tr"> Автобус</label>
+                <label><input type="radio" name="tr"> Трамвай</label>
+                <label><input type="radio" name="tr"> Троллейбус</label>
+                <label><input type="radio" name="tr"> Метро (красная лампа — нет карт)</label>
+            </fieldset>
+            <fieldset>
+                <legend>Ёмкость</legend>
+                <select><option>1 поездка</option><option>60 поездок</option><option>30 дней</option></select>
+                <button type="button">Вверх</button>
+                <button type="button">Вниз</button>
+                <button type="button">Выбор</button>
+            </fieldset>
+            <button type="button">Оплатить и получить карту</button>
+            <p><label for="s-err">→ Перейти на экран ошибки (демо)</label></p>
+        </section>
+
+        <!-- 2. АВТОРИЗАЦИЯ -->
+        <section class="scr-auth">
+            <h2>Сервисная консоль — вход</h2>
+            <form>
+                <label>Логин <input type="text"></label>
+                <label>Пароль <input type="password"></label>
+                <button type="submit">Войти</button>
+                <p><small>Доступ только для обслуживающего персонала.</small></p>
+                <p><label for="s-home">← На главную</label></p>
+            </form>
+        </section>
+
+        <section class="scr-add">
+            <h2>Добавление тарифа</h2>
+            <form>
+                <label>Транспорт <select><option>Автобус</option><option>Метро</option></select></label>
+                <label>Цена <input type="number"></label>
+                <button type="submit">Добавить</button>
+                <p><small>Button adds tariff to the list in Admin.</small></p>
+                <p><label for="s-admin">← Отмена (в админку)</label></p>
+            </form>
+        </section>
+
+        <section class="scr-edit">
+            <h2>Редактирование / удаление</h2>
+            <div>
+                <input type="search" placeholder="Поиск...">
+                <button type="button">Сортировать по цене</button>
+                <button type="button">Фильтр</button>
+            </div>
+            <div id="edit-list"></div>
+            <p><button type="button">← Назад</button> Стр. 1 из 5 <button type="button">Вперёд →</button></p>
+            <p><label for="s-admin">← В админку</label></p>
+        </section>
+
+        <section class="scr-search">
+            <h2>Проданные карты</h2>
+            <div>
+                <input type="search" placeholder="Поиск по типу...">
+                <button type="button">Сортировать: сумма</button>
+                <button type="button">Фильтр: дата</button>
+            </div>
+            <div id="sales-list"></div>
+            <p><button type="button">← Назад</button> Стр. 1 из 12 <button type="button">Вперёд →</button></p>
+            <p><strong>Итоговая сумма: 204 ₽</strong></p>
+        </section>
+
+        <section class="scr-err">
+            <h2>Ошибка</h2>
+            <p><strong>Введённой суммы недостаточно.</strong> Не хватает 2 ₽.</p>
+            <p><small>Добавьте сумму или нажмите «Возврат».</small></p>
+            <p><label for="s-home">← Вернуться и добавить</label> | <label for="s-home">← Возврат денег</label></p>
+        </section>
+
+        <section class="scr-admin">
+            <h2>Администрирование</h2>
+            <h3>Денежный ящик: 5₽×12, 10₽×8, 2₽×2</h3>
+            <h3>Лотки: Автобус — 120, Метро — 0</h3>
+            <p><label for="s-add">→ Добавить тариф</label></p>
+            <p><label for="s-edit">→ Редактировать / удалить тарифы</label></p>
+            <p><label for="s-search">→ Проданные карты (отчёт)</label></p>
+            <p><label for="s-auth">← Выход из консоли</label></p>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 АИС «Билетный киоск» · Связь со станцией обслуживания: активна</p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

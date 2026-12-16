@@ -1,0 +1,49 @@
+﻿* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    margin: 10px;
+}
+
+section {
+    display: none;
+}
+
+#s-home:checked ~ main .scr-home,
+#s-auth:checked ~ main .scr-auth,
+#s-add:checked ~ main .scr-add,
+#s-edit:checked ~ main .scr-edit,
+#s-search:checked ~ main .scr-search,
+#s-err:checked ~ main .scr-err,
+#s-admin:checked ~ main .scr-admin {
+    display: block;
+}
+
+header, footer, section, fieldset {
+    border: 1px solid #000;
+    padding: 6px;
+    margin-bottom: 8px;
+}
+
+    nav label, section label[for] {
+        color: blue;
+        text-decoration: underline;
+        cursor: pointer;
+    }
+
+button {
+    margin: 2px;
+    padding: 3px 8px;
+    cursor: pointer;
+}
+
+ul {
+    margin: 4px 0 4px 20px;
+}
+
+small {
+    color: #555;
+}
