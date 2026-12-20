@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">Лабораторная 8 (Вариант 6)</string>
+    <string name="title_main">Вычисление функции: y = a * x³ + c</string>
+    <string name="hint_a">Введите число a</string>
+    <string name="hint_x">Введите число x</string>
+    <string name="hint_c">Введите число c</string>
+    <string name="mode_positive">Только положительные числа (&gt; 0)</string>
+    <string name="mode_any">Любые числа</string>
+    <string name="btn_calculate">Вычислить</string>
+    <string name="default_result">Результат появится здесь</string>
+    <string name="btn_second">Открыть вторую страницу</string>
+    <string name="title_second">Подробности вычисления</string>
+    <string name="btn_back">Назад</string>
+</resources>
